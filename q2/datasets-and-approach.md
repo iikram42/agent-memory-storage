@@ -49,5 +49,18 @@ When the dense index does not fit in RAM, how many physical disk reads does skip
 ## Open questions for the mentor
 
 1. Is LongMemEval_M, pooled into one store with a per-question filter, acceptable as the main dataset?
+
+we need to test it. We do not know.
+
 2. Round-level or session-level indexing for the disk experiments?
-3. Is DAMON or page_idle acceptable for counting W including cache hits?
+   
+Round-level indexing is your call, but AgentIR's skip share and 0.10 threshold were measured on sessions, so   re-measure them at round level
+
+4. Is DAMON or page_idle acceptable for counting W including cache hits?
+   
+page_idle is fine for W, DAMON only as a cross-check; the simplest way is fincore on the index files after a cold run with unlimited RAM
+
+Important!  Questions go to Discord, as I said before; a file in the repository notifies nobody.
+
+
+
